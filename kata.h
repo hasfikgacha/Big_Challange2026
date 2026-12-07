@@ -24,4 +24,29 @@ typedef struct {
 
 int baca_file_input(const char *nama_file, DataKata *data);
 
+/* parser.c (Diah) */
+void ambil_body(const char *baris, int *dalam_body, char *hasil, int ukuran);
+void bersihkan_teks(char *teks);
+int proses_baris(const char *baris, int *dalam_body, DataKata *data);
+
+/* sorter.c (Diah) */
+int bandingkan_kata(const Kata *a, const Kata *b);
+void urutkan_rak(Rak *r);
+void urutkan_semua(DataKata *data);
+
+/* data.c (Hasan) */
+void init_data(DataKata *data);
+void tambah_kata(DataKata *data, const char *kata);
+int hitung_total_unik(const DataKata *data);
+void bebaskan_data(DataKata *data);
+
+/* binari.c (Hasan) */
+int tulis_binari(const char *nama_bin, const DataKata *data);
+int baca_binari(const char *nama_bin, DataKata *data);
+
+/* menu.c (Hasan) */
+int minta_nilai_n(void);
+void tampil_top_n(const char *nama_bin, int n);
+void cari_kata(const char *nama_bin);
+
 #endif
