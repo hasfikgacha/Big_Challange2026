@@ -74,9 +74,11 @@ int proses_baris(const char *baris, int *dalam_body, DataKata *data)
     bersihkan_teks(body);
 
     token = strtok(body, " \t\r\n");
-    while (token != NULL) {
-        printf("TOKEN: %s\n", token);
-        jumlah++;
+     while (token != NULL) {
+        if (strlen(token) >= 4) {
+            printf("TOKEN: %s\n", token);
+            jumlah++;
+        }
         token = strtok(NULL, " \t\r\n");
     }
     return jumlah;
