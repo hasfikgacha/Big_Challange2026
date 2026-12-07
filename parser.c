@@ -44,6 +44,23 @@ void ambil_body(const char *baris, int *dalam_body, char *hasil, int ukuran)
     }
 }
 
+void bersihkan_teks(char *teks)
+{
+    int i;
+    unsigned char c;
+
+    for (i = 0; teks[i] != '\0'; i++) {
+        c = (unsigned char)teks[i];
+        if (c >= 'A' && c <= 'Z') {
+            teks[i] = (char)(c - 'A' + 'a');
+        } else if (c >= 'a' && c <= 'z') {
+            teks[i] = (char)c;
+        } else {
+            teks[i] = ' ';
+        }
+    }
+}
+
 int proses_baris(const char *baris, int *dalam_body, DataKata *data)
 {
     char body[MAX_BARIS];
