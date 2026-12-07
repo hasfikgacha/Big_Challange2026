@@ -44,12 +44,24 @@ void ambil_body(const char *baris, int *dalam_body, char *hasil, int ukuran)
     }
 }
 
+int proses_baris(const char *baris, int *dalam_body, DataKata *data)
+{
+    char body[MAX_BARIS];
+
+    (void)data;
+
+    ambil_body(baris, dalam_body, body, MAX_BARIS);
+    if (body[0] != '\0') {
+        printf("BODY: %s\n", body);
+    }
+    return 0;
+}
+
 int baca_file_input(const char *nama_file, DataKata *data)
 {
     FILE *fp;
     char baris[MAX_BARIS];
-
-    (void)data;
+    int dalam_body;
 
     fp = fopen(nama_file, "r");
     if (fp == NULL) {
@@ -57,8 +69,9 @@ int baca_file_input(const char *nama_file, DataKata *data)
         return 0;
     }
 
+    dalam_body = 0;
     while (fgets(baris, MAX_BARIS, fp) != NULL) {
-        printf("%s", baris);
+        proses_baris(baris, &dalam_body, data);
     }
 
     fclose(fp);
