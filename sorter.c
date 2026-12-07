@@ -27,4 +27,13 @@ void urutkan_rak(Rak *r)
         }
         r->daftar[j + 1] = temp;
     }
+
+void urutkan_semua(DataKata *data)
+{
+    int i;
+
+    for (i = 0; i < JUMLAH_ABJAD; i++) {
+        urutkan_rak(&data->rak[i]);
+    }
+}
 }
