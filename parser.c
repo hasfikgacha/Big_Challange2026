@@ -68,6 +68,7 @@ int proses_baris(const char *baris, int *dalam_body, DataKata *data)
     (void)data;
 
     ambil_body(baris, dalam_body, body, MAX_BARIS);
+    bersihkan_teks(body);
     if (body[0] != '\0') {
         printf("BODY: %s\n", body);
     }

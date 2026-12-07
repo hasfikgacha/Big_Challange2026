@@ -2,3 +2,4 @@
 <url>https_++contoh.com+2</url><title>Judul Dua</title><body>ACEH, aceh; Alamat-alamat!Baru 2024.</body>
 <url>x</url><title>t</title><body>awal baris
 lanjut baris</body>
+<url>x</url><title>t</title><body>Jum'at, “Saya” Sport24 guardian.co.uk</body>
