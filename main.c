@@ -3,6 +3,8 @@
 
 int main(void)
 {
-    baca_file_input("uji.txt");
+    DataKata data;
+
+    baca_file_input("uji.txt", &data);
     return 0;
 }

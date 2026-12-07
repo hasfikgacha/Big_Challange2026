@@ -1,10 +1,12 @@
 #include <stdio.h>
 #include "kata.h"
 
-int baca_file_input(const char *nama_file)
+int baca_file_input(const char *nama_file, DataKata *data)
 {
     FILE *fp;
     char baris[MAX_BARIS];
+
+    (void)data;
 
     fp = fopen(nama_file, "r");
     if (fp == NULL) {

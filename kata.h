@@ -22,6 +22,6 @@ typedef struct {
     int total_unik;
 } DataKata;
 
-int baca_file_input(const char *nama_file);
+int baca_file_input(const char *nama_file, DataKata *data);
 
 #endif
