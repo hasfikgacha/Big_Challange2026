@@ -1,7 +1,27 @@
 #ifndef KATA_H
 #define KATA_H
 
-#define MAX_BARIS 8192
+#define MAX_BARIS    8192
+#define MAX_KATA     100
+#define JUMLAH_ABJAD 26
+
+typedef struct {
+    char teks[MAX_KATA];
+    int panjang;
+    int frekuensi;
+} Kata;
+
+typedef struct {
+    char abjad;
+    Kata *daftar;
+    int jumlah;
+    int kapasitas;
+} RakAbjad;
+
+typedef struct {
+    RakAbjad rak[JUMLAH_ABJAD];
+    int total_unik;
+} DataKata;
 
 int baca_file_input(const char *nama_file);
 
