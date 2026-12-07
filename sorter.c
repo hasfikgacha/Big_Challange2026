@@ -26,7 +26,6 @@ void urutkan_rak(Rak *r)
             j--;
         }
         r->daftar[j + 1] = temp;
-    }
 
 void urutkan_semua(DataKata *data)
 {
