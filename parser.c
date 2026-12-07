@@ -64,15 +64,22 @@ void bersihkan_teks(char *teks)
 int proses_baris(const char *baris, int *dalam_body, DataKata *data)
 {
     char body[MAX_BARIS];
+    char *token;
+    int jumlah;
 
     (void)data;
+    jumlah = 0;
 
     ambil_body(baris, dalam_body, body, MAX_BARIS);
     bersihkan_teks(body);
-    if (body[0] != '\0') {
-        printf("BODY: %s\n", body);
+
+    token = strtok(body, " \t\r\n");
+    while (token != NULL) {
+        printf("TOKEN: %s\n", token);
+        jumlah++;
+        token = strtok(NULL, " \t\r\n");
     }
-    return 0;
+    return jumlah;
 }
 
 int baca_file_input(const char *nama_file, DataKata *data)
