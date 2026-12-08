@@ -25,4 +25,8 @@ typedef struct {
 
 int baca_file_input(const char *nama_file);
 
+/* data.c */
+void init_data(DataKata *data);
+void bebaskan_data(DataKata *data);
+
 #endif
