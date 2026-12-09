@@ -31,4 +31,7 @@ void bebaskan_data(DataKata *data);
 int tambah_kata(DataKata *data, const char *kata_baru);
 int hitung_total_unik(const DataKata *data);
 
+/* binari.c */
+int tulis_binari(const char *nama_file, const DataKata *data);
+
 #endif
