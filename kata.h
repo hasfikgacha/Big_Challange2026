@@ -33,5 +33,6 @@ int hitung_total_unik(const DataKata *data);
 
 /* binari.c */
 int tulis_binari(const char *nama_file, const DataKata *data);
+int baca_binari(const char *nama_file, DataKata *data);
 
 #endif
