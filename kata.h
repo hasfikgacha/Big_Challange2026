@@ -1,9 +1,10 @@
 #ifndef KATA_H
 #define KATA_H
 
-#define MAX_BARIS 16384
-#define MAX_KATA 64
+#define MAX_BARIS    16384
+#define MAX_KATA     64
 #define JUMLAH_ABJAD 26
+#define MAX_N        20
 
 typedef struct {
     char kata[MAX_KATA];
@@ -36,7 +37,7 @@ void urutkan_semua(DataKata *data);
 
 /* data.c (Hasan) */
 void init_data(DataKata *data);
-void tambah_kata(DataKata *data, const char *kata);
+int tambah_kata(DataKata *data, const char *kata);
 int hitung_total_unik(const DataKata *data);
 void bebaskan_data(DataKata *data);
 
