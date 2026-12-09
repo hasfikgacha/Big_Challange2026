@@ -1,3 +1,5 @@
 *.exe
 *.o
 Data-25K.txt
+stub.c
+tes_sorter.c
