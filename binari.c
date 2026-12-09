@@ -27,7 +27,7 @@ int tulis_binari(const char *nama_file, const DataKata *data)
 
     /* 2. Tulis setiap blok abjad 'a' sampai 'z' */
     for (i = 0; i < JUMLAH_ABJAD; i++) {
-        char abjad = data->rak[i].abjad;
+        char abjad = (char)('a' + i);
         int jumlah = data->rak[i].jumlah;
 
         if (fwrite(&abjad, sizeof(char), 1, fp) != 1) {
@@ -43,7 +43,7 @@ int tulis_binari(const char *nama_file, const DataKata *data)
         for (j = 0; j < jumlah; j++) {
             int panjang = data->rak[i].daftar[j].panjang;
             int frekuensi = data->rak[i].daftar[j].frekuensi;
-            const char *teks = data->rak[i].daftar[j].teks;
+            const char *teks = data->rak[i].daftar[j].kata;
 
             if (fwrite(&panjang, sizeof(int), 1, fp) != 1) {
                 fclose(fp);
@@ -96,7 +96,7 @@ int baca_binari(const char *nama_file, DataKata *data)
     for (i = 0; i < JUMLAH_ABJAD; i++) {
         char abjad;
         int jumlah;
-        RakAbjad *rak;
+        Rak *rak;
 
         if (fread(&abjad, sizeof(char), 1, fp) != 1 ||
             fread(&jumlah, sizeof(int), 1, fp) != 1) {
@@ -112,7 +112,6 @@ int baca_binari(const char *nama_file, DataKata *data)
         }
 
         rak = &data->rak[i];
-        rak->abjad = abjad;
         rak->jumlah = 0;
         rak->kapasitas = jumlah;
 
@@ -140,13 +139,13 @@ int baca_binari(const char *nama_file, DataKata *data)
             }
 
             if (panjang > 0) {
-                if (fread(entri->teks, sizeof(char), (size_t)panjang, fp) != (size_t)panjang) {
+                if (fread(entri->kata, sizeof(char), (size_t)panjang, fp) != (size_t)panjang) {
                     fclose(fp);
                     bebaskan_data(data);
                     return 0;
                 }
             }
-            entri->teks[panjang] = '\0';
+            entri->kata[panjang] = '\0';
 
             if (fread(&frekuensi, sizeof(int), 1, fp) != 1 || frekuensi < 0) {
                 fclose(fp);

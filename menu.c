@@ -37,7 +37,7 @@ void tampil_top_n(const char *nama_file_binari, int n)
 
     printf("\n");
     for (i = 0; i < JUMLAH_ABJAD; i++) {
-        printf("%c\t{", data.rak[i].abjad);
+        printf("%c\t{", (char)('a' + i));
         batas = (data.rak[i].jumlah < n) ? data.rak[i].jumlah : n;
         for (j = 0; j < batas; j++) {
             if (j > 0) {
@@ -96,10 +96,10 @@ void cari_kata(const char *nama_file_binari)
 
     idx = target[0] - 'a';
     for (i = 0; i < data.rak[idx].jumlah; i++) {
-        if (strcmp(data.rak[idx].daftar[i].teks, target) == 0) {
+        if (strcmp(data.rak[idx].daftar[i].kata, target) == 0) {
             printf("%s: abjad %c, frekuensi %d, peringkat ke-%d\n",
-                   data.rak[idx].daftar[i].teks,
-                   data.rak[idx].abjad,
+                   data.rak[idx].daftar[i].kata,
+                   (char)('a' + idx),
                    data.rak[idx].daftar[i].frekuensi,
                    i + 1);
             ditemukan = 1;

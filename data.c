@@ -12,7 +12,6 @@ void init_data(DataKata *data)
     }
 
     for (i = 0; i < JUMLAH_ABJAD; i++) {
-        data->rak[i].abjad = (char)('a' + i);
         data->rak[i].daftar = NULL;
         data->rak[i].jumlah = 0;
         data->rak[i].kapasitas = 0;
@@ -42,7 +41,7 @@ int tambah_kata(DataKata *data, const char *kata_baru)
     int idx;
     int i;
     int kapasitas_baru;
-    RakAbjad *rak;
+    Rak *rak;
     Kata *temp;
     Kata *entri_baru;
 
