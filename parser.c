@@ -67,7 +67,6 @@ int proses_baris(const char *baris, int *dalam_body, DataKata *data)
     char *token;
     int jumlah;
 
-    (void)data;
     jumlah = 0;
 
     ambil_body(baris, dalam_body, body, MAX_BARIS);
@@ -76,7 +75,7 @@ int proses_baris(const char *baris, int *dalam_body, DataKata *data)
     token = strtok(body, " \t\r\n");
      while (token != NULL) {
         if (strlen(token) >= 4) {
-            printf("TOKEN: %s\n", token);
+            tambah_kata(data, token);
             jumlah++;
         }
         token = strtok(NULL, " \t\r\n");

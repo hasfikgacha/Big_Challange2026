@@ -59,7 +59,7 @@ int tambah_kata(DataKata *data, const char *kata_baru)
 
     /* 1. Cek apakah kata sudah ada di rak abjad ini */
     for (i = 0; i < rak->jumlah; i++) {
-        if (strcmp(rak->daftar[i].teks, kata_baru) == 0) {
+        if (strcmp(rak->daftar[i].kata, kata_baru) == 0) {
             rak->daftar[i].frekuensi++;
             return 1;
         }
@@ -70,7 +70,7 @@ int tambah_kata(DataKata *data, const char *kata_baru)
         kapasitas_baru = (rak->kapasitas == 0) ? 16 : rak->kapasitas * 2;
         temp = (Kata *)realloc(rak->daftar, (size_t)kapasitas_baru * sizeof(Kata));
         if (temp == NULL) {
-            fprintf(stderr, "Error: gagal mengalokasikan memori untuk rak '%c'.\n", rak->abjad);
+            fprintf(stderr, "Error: gagal mengalokasikan memori untuk rak '%c'.\n", (char)('a' + idx));
             return 0;
         }
         rak->daftar = temp;
@@ -79,9 +79,9 @@ int tambah_kata(DataKata *data, const char *kata_baru)
 
     /* 3. Masukkan kata baru pada indeks terakhir */
     entri_baru = &rak->daftar[rak->jumlah];
-    strncpy(entri_baru->teks, kata_baru, MAX_KATA - 1);
-    entri_baru->teks[MAX_KATA - 1] = '\0';
-    entri_baru->panjang = (int)strlen(entri_baru->teks);
+    strncpy(entri_baru->kata, kata_baru, MAX_KATA - 1);
+    entri_baru->kata[MAX_KATA - 1] = '\0';
+    entri_baru->panjang = (int)strlen(entri_baru->kata);
     entri_baru->frekuensi = 1;
 
     rak->jumlah++;
