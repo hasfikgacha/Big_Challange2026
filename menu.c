@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <string.h>
+#include <ctype.h>
 #include "kata.h"
 
 int minta_nilai_n(void)
@@ -37,13 +39,13 @@ void tampil_top_n(const char *nama_file_binari, int n)
 
     printf("\n");
     for (i = 0; i < JUMLAH_ABJAD; i++) {
-        printf("%c\t{", (char)('a' + i));
+        printf("%c\n{", (char)('a' + i));
         batas = (data.rak[i].jumlah < n) ? data.rak[i].jumlah : n;
         for (j = 0; j < batas; j++) {
             if (j > 0) {
                 printf(", ");
             }
-            printf("%s (%d)", data.rak[i].daftar[j].teks, data.rak[i].daftar[j].frekuensi);
+            printf("%s (%d)", data.rak[i].daftar[j].kata, data.rak[i].daftar[j].frekuensi);
         }
         printf("}\n");
     }

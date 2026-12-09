@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "kata.h"
 
 int tulis_binari(const char *nama_file, const DataKata *data)
