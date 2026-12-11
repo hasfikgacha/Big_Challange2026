@@ -5,12 +5,22 @@
 static void tambah_teks(char *hasil, int ukuran, const char *src, int len)
 {
     int sekarang;
+    int sisa;
 
-    sekarang = (int)strlen(hasil);
-    if (sekarang + len + 2 > ukuran) {
+    if (hasil == NULL || src == NULL || ukuran <= 1 || len <= 0) {
         return;
     }
-    memcpy(hasil + sekarang, src, len);
+
+    sekarang = (int)strlen(hasil);
+    sisa = ukuran - sekarang - 2; /* sisakan 1 byte spasi + 1 byte '\0' */
+    if (sisa <= 0) {
+        return;
+    }
+    if (len > sisa) {
+        len = sisa;
+    }
+
+    memcpy(hasil + sekarang, src, (size_t)len);
     hasil[sekarang + len] = ' ';
     hasil[sekarang + len + 1] = '\0';
 }
@@ -19,6 +29,10 @@ void ambil_body(const char *baris, int *dalam_body, char *hasil, int ukuran)
 {
     const char *pos;
     const char *p;
+
+    if (baris == NULL || dalam_body == NULL || hasil == NULL || ukuran <= 0) {
+        return;
+    }
 
     hasil[0] = '\0';
     pos = baris;
@@ -46,34 +60,58 @@ void ambil_body(const char *baris, int *dalam_body, char *hasil, int ukuran)
 
 void bersihkan_teks(char *teks)
 {
-    int i;
+    int r;
+    int w;
     unsigned char c;
 
-    for (i = 0; teks[i] != '\0'; i++) {
-        c = (unsigned char)teks[i];
+    if (teks == NULL) {
+        return;
+    }
+
+    w = 0;
+    for (r = 0; teks[r] != '\0'; r++) {
+        c = (unsigned char)teks[r];
+
+        if (c == '\'') {
+            /* Hapus apostrof ASCII agar "Jum'at" -> "jumat" */
+            continue;
+        }
+        if (c == 0xE2 &&
+            (unsigned char)teks[r + 1] == 0x80 &&
+            (unsigned char)teks[r + 2] == 0x99) {
+            /* Hapus apostrof UTF-8 (’) agar "Jum’at" -> "jumat" */
+            r += 2;
+            continue;
+        }
+
         if (c >= 'A' && c <= 'Z') {
-            teks[i] = (char)(c - 'A' + 'a');
+            teks[w++] = (char)(c - 'A' + 'a');
         } else if (c >= 'a' && c <= 'z') {
-            teks[i] = (char)c;
+            teks[w++] = (char)c;
         } else {
-            teks[i] = ' ';
+            teks[w++] = ' ';
         }
     }
+    teks[w] = '\0';
 }
 
 int proses_baris(const char *baris, int *dalam_body, DataKata *data)
 {
-    char body[MAX_BARIS];
+    char body[MAX_BARIS + 2];
     char *token;
     int jumlah;
 
+    if (baris == NULL || dalam_body == NULL || data == NULL) {
+        return 0;
+    }
+
     jumlah = 0;
 
-    ambil_body(baris, dalam_body, body, MAX_BARIS);
+    ambil_body(baris, dalam_body, body, (int)sizeof(body));
     bersihkan_teks(body);
 
     token = strtok(body, " \t\r\n");
-     while (token != NULL) {
+    while (token != NULL) {
         if (strlen(token) >= 4) {
             tambah_kata(data, token);
             jumlah++;
@@ -88,6 +126,10 @@ int baca_file_input(const char *nama_file, DataKata *data)
     FILE *fp;
     char baris[MAX_BARIS];
     int dalam_body;
+
+    if (nama_file == NULL || data == NULL) {
+        return 0;
+    }
 
     fp = fopen(nama_file, "r");
     if (fp == NULL) {
