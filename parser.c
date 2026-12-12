@@ -20,6 +20,7 @@ static void tambah_teks(char *hasil, int ukuran, const char *src, int len)
         len = sisa;
     }
 
+    /* Referensi memcpy: https://en.cppreference.com/c/string/byte/memcpy */
     memcpy(hasil + sekarang, src, (size_t)len);
     hasil[sekarang + len] = ' ';
     hasil[sekarang + len + 1] = '\0';
@@ -39,6 +40,11 @@ void ambil_body(const char *baris, int *dalam_body, char *hasil, int ukuran)
 
     while (*pos != '\0') {
         if (*dalam_body == 0) {
+            /*
+             * Referensi strstr:
+             * https://en.cppreference.com/c/string/byte/strstr
+             * https://www.geeksforgeeks.org/cpp/strstr-in-ccpp/
+             */
             p = strstr(pos, "<body>");
             if (p == NULL) {
                 break;
@@ -68,6 +74,11 @@ void bersihkan_teks(char *teks)
         return;
     }
 
+    /*
+     * Teknik penghapusan karakter in-place menggunakan two-pointer (indeks r & w).
+     * Referensi two-pointer:
+     * https://www.geeksforgeeks.org/c/c-program-for-two-pointers-technique/
+     */
     w = 0;
     for (r = 0; teks[r] != '\0'; r++) {
         c = (unsigned char)teks[r];
@@ -110,6 +121,11 @@ int proses_baris(const char *baris, int *dalam_body, DataKata *data)
     ambil_body(baris, dalam_body, body, (int)sizeof(body));
     bersihkan_teks(body);
 
+    /*
+     * Referensi strtok:
+     * https://en.cppreference.com/c/string/byte/strtok
+     * https://www.geeksforgeeks.org/cpp/strtok-strtok_r-functions-c-examples/
+     */
     token = strtok(body, " \t\r\n");
     while (token != NULL) {
         if (strlen(token) >= 4) {

@@ -27,6 +27,10 @@ int baca_pilihan(void)
     if (fgets(baris, sizeof(baris), stdin) == NULL) {
         return 4;
     }
+    /*
+     * Validasi input bilangan bulat aman dengan fgets + sscanf ("%d %c").
+     * Referensi sscanf: https://www.w3schools.com/c/ref_stdio_sscanf.php
+     */
     if (sscanf(baris, "%d %c", &pilihan, &ekstra) != 1) {
         return -1;
     }
