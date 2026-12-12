@@ -15,6 +15,7 @@ int tulis_binari(const char *nama_file, const DataKata *data)
 
     fp = fopen(nama_file, "wb");
     if (fp == NULL) {
+        /* Referensi stderr: https://en.cppreference.com/c/io/std_streams */
         fprintf(stderr, "Error: gagal membuka file binari '%s' untuk ditulis.\n", nama_file);
         return 0;
     }
@@ -117,6 +118,11 @@ int baca_binari(const char *nama_file, DataKata *data)
         rak->kapasitas = jumlah;
 
         if (jumlah > 0) {
+            /*
+             * Alokasi memori dinamis sesuai jumlah kata pada rak abjad.
+             * Referensi malloc (Dynamic Memory Allocation):
+             * https://www.geeksforgeeks.org/c/dynamic-memory-allocation-in-c-using-malloc-calloc-free-and-realloc/
+             */
             rak->daftar = (Kata *)malloc((size_t)jumlah * sizeof(Kata));
             if (rak->daftar == NULL) {
                 fprintf(stderr, "Error: gagal mengalokasikan memori saat membaca rak '%c'.\n", abjad);

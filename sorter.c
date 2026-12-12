@@ -1,6 +1,11 @@
 #include <string.h>
 #include "kata.h"
 
+/*
+ * Fungsi pembanding multi-kriteria (frekuensi menurun, lalu alfabetis menaik).
+ * Referensi pola fungsi komparator:
+ * https://www.geeksforgeeks.org/c/comparator-function-of-qsort-in-c/
+ */
 int bandingkan_kata(const Kata *a, const Kata *b)
 {
     if (a->frekuensi > b->frekuensi) {
@@ -12,6 +17,11 @@ int bandingkan_kata(const Kata *a, const Kata *b)
     return strcmp(a->kata, b->kata);
 }
 
+/*
+ * Algoritma Insertion Sort untuk mengurutkan elemen pada satu rak abjad.
+ * Referensi Insertion Sort:
+ * https://www.geeksforgeeks.org/c/c-program-for-insertion-sort/
+ */
 void urutkan_rak(Rak *r)
 {
     int i;

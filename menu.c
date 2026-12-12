@@ -14,6 +14,10 @@ int minta_nilai_n(void)
         if (fgets(baris, sizeof(baris), stdin) == NULL) {
             return 0;
         }
+        /*
+         * Validasi input bilangan bulat aman dengan fgets + sscanf ("%d %c").
+         * Referensi sscanf: https://www.w3schools.com/c/ref_stdio_sscanf.php
+         */
         if (sscanf(baris, "%d %c", &n, &ekstra) == 1 && n > 0 && n <= MAX_N) {
             return n;
         }
@@ -73,7 +77,11 @@ void cari_kata(const char *nama_file_binari)
         return;
     }
 
-    /* Bersihkan spasi/newline dan ubah semua karakter ke huruf kecil */
+    /*
+     * Bersihkan spasi/newline dan ubah semua karakter ke huruf kecil.
+     * Referensi isspace: https://www.geeksforgeeks.org/c/isspace-in-c/
+     * Referensi tolower: https://www.geeksforgeeks.org/c/tolower-function-in-c/
+     */
     for (i = 0; input[i] != '\0' && k < MAX_KATA - 1; i++) {
         unsigned char c = (unsigned char)input[i];
         if (c == '\n' || c == '\r') {
